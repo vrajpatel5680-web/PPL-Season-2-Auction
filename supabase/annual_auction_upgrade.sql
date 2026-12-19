@@ -336,7 +336,7 @@ begin
   select count(*) into v_count from public.players;
   if v_count >= v_max_players then raise exception 'Configured player limit reached'; end if;
   if nullif(trim(p_name), '') is null then raise exception 'Player name is required'; end if;
-  if p_base_price <= 0 then raise exception 'Base price must be greater than zero'; end if;
+  if p_base_price < 0 then raise exception 'Base price must be greater than zero'; end if;
   if exists (select 1 from public.auction_state where id = 1 and current_player_id is not null) then
     raise exception 'Close the current lot before adding players';
   end if;
