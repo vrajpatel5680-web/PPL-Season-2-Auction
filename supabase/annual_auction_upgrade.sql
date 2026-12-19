@@ -336,7 +336,7 @@ begin
   select count(*) into v_count from public.players;
   if v_count >= v_max_players then raise exception 'Configured player limit reached'; end if;
   if nullif(trim(p_name), '') is null then raise exception 'Player name is required'; end if;
-  if p_base_price < 0 then raise exception 'Base price must be greater than zero'; end if;
+  if p_base_price <= 0 then raise exception 'Base price must be greater than zero'; end if;
   if exists (select 1 from public.auction_state where id = 1 and current_player_id is not null) then
     raise exception 'Close the current lot before adding players';
   end if;
@@ -354,7 +354,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   if not public.is_host() then raise exception 'Host only'; end if;
   perform 1 from public.auction_state where id = 1 for update;
-  if nullif(trim(p_name), '') is null or p_base_price < 0 then raise exception 'Valid player name and base price are required'; end if;
+  if nullif(trim(p_name), '') is null or p_base_price <= 0 then raise exception 'Valid player name and base price are required'; end if;
   if exists (select 1 from public.players where id = p_player_id and status = 'sold') then
     raise exception 'Sold player details are locked; delete and re-register if required';
   end if;
