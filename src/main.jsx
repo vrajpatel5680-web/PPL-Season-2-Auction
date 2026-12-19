@@ -47,11 +47,11 @@ function App() {
   const [teamSearch, setTeamSearch] = useState('');
   const [playerSearch, setPlayerSearch] = useState('');
   const [newTeam, setNewTeam] = useState({ name: '', captain: '', purse: '50000' });
-  const [newPlayer, setNewPlayer] = useState({ name: '', base: '1000', category: 'Player' });
+  const [newPlayer, setNewPlayer] = useState({ name: '', base: '0', category: 'Player' });
   const [editingTeam, setEditingTeam] = useState(null);
   const [teamDraft, setTeamDraft] = useState({ name: '', captain: '', purse: '50000', captainProfileId: '' });
   const [editingPlayer, setEditingPlayer] = useState(null);
-  const [playerDraft, setPlayerDraft] = useState({ name: '', category: 'Player', base: '1000' });
+  const [playerDraft, setPlayerDraft] = useState({ name: '', category: 'Player', base: '0' });
   const [settingsDraft, setSettingsDraft] = useState({ ...DEFAULT_SETTINGS, incrementsText: '1000, 2000, 5000' });
   const [newSeasonName, setNewSeasonName] = useState('');
   const [lotteryRunning, setLotteryRunning] = useState(false);
@@ -357,7 +357,7 @@ function App() {
     const ok = await runTask(() => sb.rpc('add_auction_player', {
       p_name: newPlayer.name, p_category: newPlayer.category, p_base_price: basePrice
     }), 'Player registered.');
-    if (ok) setNewPlayer({ name: '', base: '1000', category: 'Player' });
+    if (ok) setNewPlayer({ name: '', base: '0', category: 'Player' });
   }
 
   function beginPlayerEdit(player) {
