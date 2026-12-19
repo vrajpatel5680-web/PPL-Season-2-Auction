@@ -314,7 +314,7 @@ function App() {
   async function addPlayer(event) {
     event.preventDefault();
     const basePrice = Number(newPlayer.base);
-    if (!newPlayer.name.trim() || basePrice < 0) return say('Enter a player name and a valid base price.');
+    if (!newPlayer.name.trim() || basePrice <= 0) return say('Enter a player name and a valid base price.');
     const ok = await runTask(() => sb.rpc('add_auction_player', {
       p_name: newPlayer.name, p_category: newPlayer.category, p_base_price: basePrice
     }), 'Player registered.');
